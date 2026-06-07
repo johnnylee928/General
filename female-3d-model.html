@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D 女性人體模型</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0f0f1a;color:#e0e0e0;font-family:'Segoe UI',Arial,sans-serif;display:flex;height:100vh;overflow:hidden}
+#sidebar{width:272px;background:#161625;padding:14px;overflow-y:auto;flex-shrink:0;border-right:1px solid #252545}
+#canvas-container{flex:1;position:relative}
+.app-title{text-align:center;font-size:14px;font-weight:bold;color:#c084fc;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid #2d2d50;letter-spacing:2px}
+.sec-title{color:#a78bfa;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin:14px 0 8px}
+.param-row{margin-bottom:10px}
+.param-label{display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px}
+.param-name{color:#b0b0d0}
+.param-val{color:#f0abfc;font-weight:bold}
+input[type=range]{width:100%;height:4px;-webkit-appearance:none;background:#2d2d50;border-radius:2px;outline:none;cursor:pointer;display:block}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:#a78bfa;cursor:pointer;box-shadow:0 0 5px rgba(167,139,250,.5)}
+select{width:100%;background:#1e1e35;color:#e0e0e0;border:1px solid #3d3d65;padding:6px;border-radius:4px;font-size:12px;outline:none;cursor:pointer;margin-top:2px}
+.outfit-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.obtn{padding:9px 4px;border:1px solid #3d3d65;background:#1e1e35;color:#c4b5fd;cursor:pointer;border-radius:6px;font-size:11px;text-align:center;transition:all .2s;line-height:1.5;width:100%}
+.obtn:hover{border-color:#a78bfa;background:#252550}
+.obtn.active{background:#4c1d95;border-color:#a78bfa;color:#fff;box-shadow:0 0 8px rgba(167,139,250,.3)}
+.hint{margin-top:14px;padding:8px;background:#1a1a2e;border-radius:6px;font-size:10px;color:#5a5a8a;line-height:1.8;border:1px solid #252545}
+</style>
+</head>
+<body>
+<div id="sidebar">
+  <div class="app-title">✦ 3D 人體模型 ✦</div>
+
+  <div class="sec-title">身體參數</div>
+
+  <div class="param-row">
+    <div class="param-label"><span class="param-name">身高</span><span class="param-val" id="v-h">165 cm</span></div>
+    <input type="range" id="s-h" min="150" max="185" value="165">
+  </div>
+  <div class="param-row">
+    <div class="param-label"><span class="param-name">上圍（胸圍）</span><span class="param-val" id="v-b">86 cm</span></div>
+    <input type="range" id="s-b" min="75" max="110" value="86">
+  </div>
+  <div class="param-row">
+    <div class="param-label"><span class="param-name">腰圍</span><span class="param-val" id="v-w">62 cm</span></div>
+    <input type="range" id="s-w" min="52" max="90" value="62">
+  </div>
+  <div class="param-row">
+    <div class="param-label"><span class="param-name">下圍（臀圍）</span><span class="param-val" id="v-hp">88 cm</span></div>
+    <input type="range" id="s-hp" min="75" max="115" value="88">
+  </div>
+  <div class="param-row">
+    <div class="param-label"><span class="param-name">罩杯</span></div>
+    <select id="s-cup">
+      <option value="A">A 罩杯</option>
+      <option value="B" selected>B 罩杯</option>
+      <option value="C">C 罩杯</option>
+      <option value="D">D 罩杯</option>
+      <option value="E">E 罩杯</option>
+    </select>
+  </div>
+  <div class="param-row" style="margin-top:8px">
+    <div class="param-label"><span class="param-name">腿長</span><span class="param-val" id="v-l">72 cm</span></div>
+    <input type="range" id="s-l" min="60" max="90" value="72">
+  </div>
+
+  <div class="sec-title">試穿服裝</div>
+
+  <div class="outfit-grid">
+    <button class="obtn active" id="btn-none"     onclick="setOutfit('none')">🚫<br>無服裝</button>
+    <button class="obtn"        id="btn-swimsuit" onclick="setOutfit('swimsuit')">👙<br>泳衣</button>
+    <button class="obtn"        id="btn-casual"   onclick="setOutfit('casual')">🩳<br>背心熱褲</button>
+    <button class="obtn"        id="btn-school"   onclick="setOutfit('school')">🎓<br>水手校服</button>
+  </div>
+
+  <div class="hint">
+    🖱 左鍵拖曳 → 旋轉視角<br>
+    🖱 右鍵拖曳 → 平移畫面<br>
+    🖱 滾輪　　→ 縮放視角
+  </div>
+</div>
+
+<div id="canvas-container"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+/* ── globals ── */
+const P = { h:165, b:86, w:62, hp:88, cup:'B', l:72, outfit:'none' };
+const CUP = { A:.65, B:1.0, C:1.35, D:1.7, E:2.05 };
+const TAU = Math.PI * 2;
+let scene, camera, renderer, orb, bodyGrp, clothGrp;
+
+function cr(c){ return c / TAU; }   // circumference → radius
+
+/* ═══════════════════════ BUILD BODY ═══════════════════════ */
+function buildBody(){
+  const g   = new THREE.Group();
+  const h   = P.h, ll = P.l;
+  const bR  = cr(P.b), wR = cr(P.w), hR = cr(P.hp);
+  const cf  = CUP[P.cup] || 1;
+
+  const headH  = h * .135;
+  const neckH  = h * .038;
+  const thighH = ll * .52;
+  const shinH  = ll * .42;
+  const footH  = Math.max(ll - thighH - shinH, 3.5);
+  const torH   = h - headH - neckH - ll;
+
+  const hipY   = ll;
+  const shldY  = hipY + torH;
+  const nTopY  = shldY + neckH;
+  const headCY = nTopY + headH * .5;
+  const shldR  = Math.max(bR * 1.1, hR * .95);
+  const neckR  = bR * .27;
+
+  const skin = new THREE.MeshPhongMaterial({ color:0xFFCBA4, shininess:22, specular:0x331100 });
+  const hair = new THREE.MeshPhongMaterial({ color:0x150700, shininess:80 });
+
+  const add = (geo, mat, x, y, z, sx, sy, sz, rx, ry, rz) => {
+    const m = new THREE.Mesh(geo, mat || skin);
+    m.position.set(x||0, y||0, z||0);
+    if(sx !== undefined) m.scale.set(sx, sy, sz);
+    if(rx !== undefined) m.rotation.set(rx, ry||0, rz||0);
+    g.add(m); return m;
+  };
+
+  /* HEAD */
+  add(new THREE.SphereGeometry(headH*.46, 22, 18), skin, 0, headCY);
+  const hcap = new THREE.Mesh(
+    new THREE.SphereGeometry(headH*.475, 22, 18, 0, TAU, 0, Math.PI*.58), hair);
+  hcap.position.y = headCY + headH*.05;
+  g.add(hcap);
+  add(new THREE.CylinderGeometry(headH*.52, headH*.18, headH*2.3, 14, 1, true),
+      hair, 0, headCY - headH*.95, -headH*.22);
+
+  /* NECK */
+  add(new THREE.CylinderGeometry(neckR, neckR*1.1, neckH, 12), skin, 0, shldY + neckH*.5);
+
+  /* TORSO — LatheGeometry */
+  const tp = [
+    [hR*.92, 0],
+    [hR*1.02, torH*.08], [hR*.97, torH*.16],
+    [wR*1.05, torH*.28], [wR, torH*.36], [wR*1.02, torH*.45],
+    [bR*.92, torH*.56],  [bR, torH*.65],
+    [bR*.96, torH*.73],  [bR*.88, torH*.8],
+    [shldR*.92, torH*.9],[shldR, torH]
+  ].map(p => new THREE.Vector2(...p));
+  const torso = new THREE.Mesh(new THREE.LatheGeometry(tp, 30), skin);
+  torso.position.y = hipY;
+  g.add(torso);
+
+  /* BREASTS */
+  const brR = bR * .30 * cf;
+  const brY = hipY + torH * .65;
+  for(const s of [-1,1]){
+    const bm = new THREE.Mesh(new THREE.SphereGeometry(brR, 14, 12), skin);
+    bm.position.set(s*bR*.43, brY, bR*.45);
+    bm.scale.set(1, .92, 1.12);
+    g.add(bm);
+  }
+
+  /* ARMS */
+  const uAL = h*.165, lAL = h*.145;
+  const uAR = shldR*.175, lAR = uAR*.82, wstR = lAR*.76;
+  const ang = .13;
+  for(const s of [-1,1]){
+    const ax = s * shldR * 1.06;
+    const aT = shldY + neckH*.1;
+    // upper arm
+    const ua = new THREE.Mesh(new THREE.CylinderGeometry(lAR, uAR, uAL, 10), skin);
+    ua.position.set(ax + s*Math.sin(ang)*uAL*.25, aT - uAL*.5, 0);
+    ua.rotation.z = -s*ang;
+    g.add(ua);
+    // lower arm
+    const lx = ax + s*Math.sin(ang)*uAL;
+    const ly = aT - uAL;
+    const la = new THREE.Mesh(new THREE.CylinderGeometry(wstR, lAR, lAL, 10), skin);
+    la.position.set(lx + s*Math.sin(ang)*lAL*.25, ly - lAL*.5, 0);
+    la.rotation.z = -s*ang*1.2;
+    g.add(la);
+    // hand
+    const hm = new THREE.Mesh(new THREE.SphereGeometry(wstR*1.1, 10, 8), skin);
+    hm.position.set(lx + s*Math.sin(ang)*lAL, ly - lAL, 0);
+    hm.scale.set(1, 1.5, .7);
+    g.add(hm);
+  }
+
+  /* LEGS */
+  const thR = hR*.34, knR = thR*.70, shR = knR, ankR = shR*.62;
+  for(const s of [-1,1]){
+    const lx = s * hR * .38;
+    add(new THREE.CylinderGeometry(knR, thR, thighH, 12), skin, lx, hipY - thighH*.5);
+    add(new THREE.CylinderGeometry(ankR, shR, shinH, 12), skin, lx, hipY - thighH - shinH*.5);
+    add(new THREE.SphereGeometry(ankR, 8, 6), skin, lx, hipY - thighH - shinH);
+    const fm = new THREE.Mesh(new THREE.BoxGeometry(ankR*2, footH, ankR*3.8), skin);
+    fm.position.set(lx, hipY - thighH - shinH - footH*.5, ankR*.9);
+    g.add(fm);
+  }
+
+  return g;
+}
+
+/* ═══════════════════════ BUILD CLOTHING ═══════════════════════ */
+function buildClothing(){
+  if(P.outfit === 'none') return null;
+  const g = new THREE.Group();
+  const h  = P.h, ll = P.l;
+  const bR = cr(P.b), wR = cr(P.w), hR = cr(P.hp);
+  const cf = CUP[P.cup] || 1;
+  const torH  = h - h*.135 - h*.038 - ll;
+  const hipY  = ll, shldY = hipY + torH;
+  const thighH= ll * .52;
+  const brR   = bR * .30 * cf;
+  const brY   = hipY + torH * .65;
+  const shldR = Math.max(bR*1.1, hR*.95);
+  const waistY= hipY + torH * .36;
+
+  const mat = (col, shi=30) =>
+    new THREE.MeshPhongMaterial({ color:col, shininess:shi, side:THREE.DoubleSide });
+
+  const lathe = (pts, m) => new THREE.Mesh(new THREE.LatheGeometry(pts, 28), m);
+  const cyl   = (r1,r2,ht,m) => new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,ht,12), m);
+
+  /* ── SWIMSUIT ── */
+  if(P.outfit === 'swimsuit'){
+    const pink = mat(0xFF6B9D, 60);
+
+    // bikini cups
+    for(const s of [-1,1]){
+      const cm = new THREE.Mesh(
+        new THREE.SphereGeometry(brR+1.5, 14, 12, 0, TAU, 0, Math.PI*.65), pink);
+      cm.position.set(s*bR*.43, brY, bR*.45);
+      cm.scale.set(1, .92, 1.12);
+      cm.rotation.y = Math.PI;
+      g.add(cm);
+    }
+    // underbust band
+    const band = cyl(bR*1.01, bR*1.01, brR*.6, pink);
+    band.position.y = brY - brR*.48;
+    g.add(band);
+
+    // bikini bottom (hip to waist)
+    const btH = torH * .36;
+    const btPts = [[hR*.72,0],[hR*1.03,btH*.45],[hR*1.04,btH*.72],[wR*1.02,btH]]
+                  .map(p=>new THREE.Vector2(...p));
+    const btm = lathe(btPts, pink);
+    btm.position.y = hipY;
+    g.add(btm);
+
+  /* ── CASUAL: tank top + hot pants ── */
+  } else if(P.outfit === 'casual'){
+    const red  = mat(0xFF7070, 25);
+    const navy = mat(0x283593, 30);
+
+    // hot pants body
+    const ptsH = torH * .36;
+    const sPts = [[hR*.92,0],[hR*1.03,ptsH*.4],[hR*1.04,ptsH*.72],[wR*1.02,ptsH]]
+                  .map(p=>new THREE.Vector2(...p));
+    const shrt = lathe(sPts, navy);
+    shrt.position.y = hipY;
+    g.add(shrt);
+
+    // hot pants leg covers
+    const thR = hR*.34, knR = thR*.70;
+    for(const s of [-1,1]){
+      const lc = cyl(knR*.88, thR*1.02, thighH*.38, navy);
+      lc.position.set(s*hR*.38, hipY - thighH*.19, 0);
+      g.add(lc);
+    }
+
+    // tank top (waist → shoulder)
+    const tH   = torH * .68;
+    const tPts = [[wR*1.02,0],[bR*.93,tH*.38],[bR*1.02,tH*.50],
+                  [bR*.93,tH*.72],[shldR*.94,tH*.85],[shldR*1.02,tH]]
+                 .map(p=>new THREE.Vector2(...p));
+    const top = lathe(tPts, red);
+    top.position.y = waistY;
+    g.add(top);
+
+  /* ── SCHOOL: sailor uniform ── */
+  } else if(P.outfit === 'school'){
+    const white  = mat(0xFAFAFA, 20);
+    const navy   = mat(0x0D47A1, 35);
+    const blue   = mat(0x1565C0, 15);
+    const red    = mat(0xCC0000, 50);
+
+    // pleated skirt (waistY downward)
+    const skH = thighH * .78;
+    const skPts = [[hR*1.15,0],[hR*1.08,skH*.4],[hR*1.02,skH*.75],[wR*1.02,skH]]
+                  .map(p=>new THREE.Vector2(...p));
+    const sk = lathe(skPts, blue);
+    sk.position.y = waistY - skH;
+    g.add(sk);
+
+    // white shirt body (waistY → shoulder)
+    const sH   = torH * .68;
+    const sPts = [[wR*1.02,0],[bR*.93,sH*.38],[bR*1.02,sH*.50],
+                  [bR*.93,sH*.72],[shldR*.94,sH*.85],[shldR*1.02,sH]]
+                 .map(p=>new THREE.Vector2(...p));
+    const sh = lathe(sPts, white);
+    sh.position.y = waistY;
+    g.add(sh);
+
+    // navy sailor collar (flat trapezoid lathe)
+    const colH = torH * .26;
+    const colPts = [[bR*.35,0],[shldR*.98,colH]].map(p=>new THREE.Vector2(...p));
+    const col = lathe(colPts, navy);
+    col.position.y = shldY - colH;
+    g.add(col);
+
+    // white trim stripe on collar
+    const trimPts = [[bR*.37,0],[shldR*1.0,colH]].map(p=>new THREE.Vector2(...p));
+    const trim = lathe(trimPts, white);
+    trim.position.y = shldY - colH + .5;
+    g.add(trim);
+
+    // short sleeves
+    const uAR = shldR * .175;
+    const slH  = thighH * .18;
+    for(const s of [-1,1]){
+      const ax = s * shldR * 1.06;
+      const slv = cyl(uAR*.88, uAR*1.05, slH, white);
+      slv.position.set(ax + s*Math.sin(.13)*slH*.3, shldY - slH*.5 + torH*.03, 0);
+      slv.rotation.z = -s*.13;
+      g.add(slv);
+    }
+
+    // red ribbon bow
+    const rb = new THREE.Mesh(new THREE.BoxGeometry(5, 7, 2.5), red);
+    rb.position.set(0, shldY - torH*.07, bR*.92);
+    g.add(rb);
+  }
+
+  return g;
+}
+
+/* ═══════════════════════ SCENE INIT ═══════════════════════ */
+function init(){
+  const cont = document.getElementById('canvas-container');
+
+  scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x0c0c18);
+  scene.fog = new THREE.FogExp2(0x0c0c18, .00075);
+
+  camera = new THREE.PerspectiveCamera(42, cont.clientWidth / cont.clientHeight, 1, 3000);
+  camera.position.set(0, 90, 370);
+
+  renderer = new THREE.WebGLRenderer({ antialias:true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setSize(cont.clientWidth, cont.clientHeight);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  cont.appendChild(renderer.domElement);
+
+  orb = new THREE.OrbitControls(camera, renderer.domElement);
+  orb.target.set(0, 83, 0);
+  orb.minDistance = 60;
+  orb.maxDistance = 900;
+  orb.enableDamping = true;
+  orb.dampingFactor = .07;
+  orb.update();
+
+  /* lighting */
+  scene.add(new THREE.AmbientLight(0x3a3060, .9));
+  const key = new THREE.DirectionalLight(0xfff5e0, 1.3);
+  key.position.set(120, 200, 160);
+  key.castShadow = true;
+  scene.add(key);
+  const fill = new THREE.DirectionalLight(0xb0c8ff, .6);
+  fill.position.set(-100, 120, -80);
+  scene.add(fill);
+  const rim = new THREE.DirectionalLight(0xffc0e0, .35);
+  rim.position.set(20, 80, -200);
+  scene.add(rim);
+
+  /* platform */
+  const plat = new THREE.Mesh(
+    new THREE.CylinderGeometry(72, 78, 5, 36),
+    new THREE.MeshPhongMaterial({ color:0x1a1a38, shininess:70 }));
+  plat.position.y = -2.5;
+  scene.add(plat);
+  scene.add(new THREE.GridHelper(200, 24, 0x2a2a58, 0x1e1e40));
+
+  /* UI bindings */
+  const bind = (id, key, valId, suffix) => {
+    document.getElementById(id).addEventListener('input', e=>{
+      P[key] = +e.target.value;
+      if(valId) document.getElementById(valId).textContent = P[key] + suffix;
+      rebuildModel();
+    });
+  };
+  bind('s-h',  'h',  'v-h',  ' cm');
+  bind('s-b',  'b',  'v-b',  ' cm');
+  bind('s-w',  'w',  'v-w',  ' cm');
+  bind('s-hp', 'hp', 'v-hp', ' cm');
+  bind('s-l',  'l',  'v-l',  ' cm');
+  document.getElementById('s-cup').addEventListener('change', e=>{ P.cup = e.target.value; rebuildModel(); });
+
+  rebuildModel();
+
+  window.addEventListener('resize', ()=>{
+    camera.aspect = cont.clientWidth / cont.clientHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(cont.clientWidth, cont.clientHeight);
+  });
+
+  (function loop(){ requestAnimationFrame(loop); orb.update(); renderer.render(scene, camera); })();
+}
+
+function rebuildModel(){
+  if(bodyGrp)  scene.remove(bodyGrp);
+  if(clothGrp) scene.remove(clothGrp);
+  bodyGrp  = buildBody();     scene.add(bodyGrp);
+  clothGrp = buildClothing(); if(clothGrp) scene.add(clothGrp);
+  orb.target.set(0, P.h*.5, 0);
+  orb.update();
+}
+
+function setOutfit(o){
+  P.outfit = o;
+  ['none','swimsuit','casual','school'].forEach(k=>
+    document.getElementById('btn-'+k).classList.toggle('active', k===o));
+  rebuildModel();
+}
+
+window.addEventListener('load', init);
+</script>
+</body>
+</html>
