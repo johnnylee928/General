@@ -134,6 +134,46 @@ header.stuck{border-bottom-color:var(--line)}
 .art-badge b{font-size:1.5rem;color:var(--leaf);line-height:1.1}
 .art-badge p{font-size:.82rem;color:var(--ink-2);line-height:1.4}
 
+/* ---------- photo slots ---------- */
+.ph{
+  position:relative;margin:0;overflow:hidden;border-radius:var(--radius);
+  background:linear-gradient(160deg,color-mix(in srgb,var(--leaf) 88%,#000),var(--leaf) 48%,color-mix(in srgb,var(--sun) 68%,var(--leaf)));
+}
+.ph>img{width:100%;height:100%;object-fit:cover;position:relative;z-index:2;display:block}
+.ph.empty>img{display:none}
+.ph-fallback{position:absolute;inset:0;z-index:1}
+.ph-fallback svg{width:100%;height:100%;display:block}
+.ph-note{
+  display:none;position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);
+  background:color-mix(in srgb,var(--surface) 92%,transparent);color:var(--ink-2);
+  font-size:.76rem;font-weight:600;letter-spacing:.04em;padding:.4rem .8rem;border-radius:999px;
+  white-space:nowrap;box-shadow:var(--shadow);
+}
+.ph.empty .ph-note{display:block}
+.ph figcaption{
+  position:absolute;z-index:3;left:0;right:0;bottom:0;padding:2.2rem .95rem .8rem;
+  font-size:.8rem;color:#fff;line-height:1.5;
+  background:linear-gradient(transparent,rgba(8,20,14,.78));
+}
+.ph.empty figcaption{display:none}
+.card-photo{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.card-photo>.ph{border-radius:0;flex:none}
+.card-photo .body{padding:1.4rem 1.6rem 1.6rem}
+.ph.art{border-radius:26px}
+.art-badge{z-index:4}
+.ph-4x3{aspect-ratio:4/3}
+.ph-16x10{aspect-ratio:16/10}
+.ph-1x1{aspect-ratio:1}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:.9rem}
+.gallery .ph:nth-child(1){grid-column:span 2;grid-row:span 2}
+@media (max-width:900px){
+  .gallery{grid-template-columns:repeat(2,1fr)}
+  .gallery .ph:nth-child(1){grid-column:span 2;grid-row:auto}
+}
+@media (max-width:520px){.gallery{grid-template-columns:1fr}.gallery .ph:nth-child(1){grid-column:auto}}
+
 /* ---------- stats ---------- */
 .stats{background:var(--surface);border-block:1px solid var(--line);padding:clamp(2.5rem,5vw,3.5rem) 0}
 .stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
@@ -308,7 +348,10 @@ footer{border-top:1px solid var(--line);padding:3rem 0 2rem;font-size:.9rem}
       </div>
     </div>
     <div class="reveal">
-      <div class="art" role="img" aria-label="山區校園插畫：山巒、校舍與成長中的樹苗">
+      <figure class="ph art" data-photo>
+        <img src="assets/photos/hero.jpg" alt="苗圃行動資助興建的山區小學，學生在校園內上課" decoding="async" onerror="this.closest('.ph').classList.add('empty')">
+        <span class="ph-note">相片位：assets/photos/hero.jpg</span>
+        <div class="ph-fallback">
         <svg viewBox="0 0 400 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           <circle cx="318" cy="66" r="30" fill="#fff" opacity=".35"/>
           <path d="M0 214 L78 138 L142 196 L206 128 L272 190 L338 142 L400 196 V340 H0 Z" fill="#0b3a26" opacity=".38"/>
@@ -326,11 +369,12 @@ footer{border-top:1px solid var(--line);padding:3rem 0 2rem;font-size:.9rem}
           <path d="M60 284c11 0 18-6 18-18-11 0-18 6-18 18z" fill="#e8a33d" opacity=".9"/>
           <path d="M340 282c-11 0-17-6-17-17 11 0 17 6 17 17z" fill="#fff" opacity=".8"/>
         </svg>
+        </div>
         <div class="art-badge">
           <b>30<span style="font-size:.6em">+</span></b>
           <p>年來走遍內地山區、香港社區<br>及尼泊爾、緬甸、泰國</p>
         </div>
-      </div>
+      </figure>
     </div>
   </div>
 </section>
@@ -361,6 +405,16 @@ footer{border-top:1px solid var(--line);padding:3rem 0 2rem;font-size:.9rem}
       <p>我們相信教育是脫貧最可靠的路徑。一所學校、一個學位、一位受過訓練的老師，改變的往往不只是一個孩子，而是一整個家庭與村落的未來。</p>
     </div>
     <div class="reveal">
+      <figure class="ph ph-16x10" style="margin-bottom:1.25rem">
+        <img src="assets/photos/about.jpg" alt="苗圃行動義工到山區學校實地考察，與師生交談" loading="lazy" decoding="async" onerror="this.closest('.ph').classList.add('empty')">
+        <span class="ph-note">相片位：assets/photos/about.jpg</span>
+        <div class="ph-fallback"><svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <path d="M0 150 L80 90 L150 145 L215 85 L285 140 L340 100 L400 145 V250 H0 Z" fill="#0b3a26" opacity=".4"/>
+          <path d="M0 190 L70 145 L140 185 L210 140 L280 190 L345 155 L400 190 V250 H0 Z" fill="#0b3a26" opacity=".55"/>
+          <circle cx="320" cy="55" r="24" fill="#fff" opacity=".3"/>
+        </svg></div>
+        <figcaption>實地考察｜每個項目均由義工親身走訪核實</figcaption>
+      </figure>
       <div class="principles">
         <div class="principle">
           <span class="n">1</span>
@@ -434,35 +488,56 @@ footer{border-top:1px solid var(--line);padding:3rem 0 2rem;font-size:.9rem}
       <h2>由內地山區走到香港與海外</h2>
     </div>
     <div class="grid-3">
-      <article class="card region reveal">
-        <span class="tag">內地項目</span>
-        <h3>中國內地</h3>
-        <p>受援學校遍及廣東、湖南、湖北、河南、河北、四川、雲南、貴州、甘肅、廣西、寧夏、江西、陝西、西藏、青海及北京等省市自治區。</p>
-        <ul>
-          <li>建校及學校配套設施</li>
-          <li>中小學及大學生助學金</li>
-          <li>鄉村師資培訓</li>
-        </ul>
+      <article class="card card-photo region reveal">
+        <figure class="ph ph-16x10">
+          <img src="assets/photos/region-mainland.jpg" alt="內地山區的苗圃希望小學校舍與學生" loading="lazy" decoding="async" onerror="this.closest('.ph').classList.add('empty')">
+          <span class="ph-note">assets/photos/region-mainland.jpg</span>
+          <div class="ph-fallback"><svg viewBox="0 0 400 250" preserveAspectRatio="none" aria-hidden="true"><path d="M0 170 L90 100 L170 165 L250 95 L330 160 L400 120 V250 H0 Z" fill="#0b3a26" opacity=".45"/></svg></div>
+        </figure>
+        <div class="body">
+          <span class="tag">內地項目</span>
+          <h3>中國內地</h3>
+          <p>受援學校遍及廣東、湖南、湖北、河南、河北、四川、雲南、貴州、甘肅、廣西、寧夏、江西、陝西、西藏、青海及北京等省市自治區。</p>
+          <ul>
+            <li>建校及學校配套設施</li>
+            <li>中小學及大學生助學金</li>
+            <li>鄉村師資培訓</li>
+          </ul>
+        </div>
       </article>
-      <article class="card region reveal">
-        <span class="tag">香港項目</span>
-        <h3>香港</h3>
-        <p>在基層社區設立地區服務中心，支援逾千個基層家庭，讓資源緊絀的孩子同樣有學習與成長的空間。</p>
-        <ul>
-          <li>小學生課後學習輔導</li>
-          <li>音樂及多元興趣班</li>
-          <li>特殊學習需要家庭支援</li>
-        </ul>
+      <article class="card card-photo region reveal">
+        <figure class="ph ph-16x10">
+          <img src="assets/photos/region-hk.jpg" alt="香港地區服務中心的課後輔導班" loading="lazy" decoding="async" onerror="this.closest('.ph').classList.add('empty')">
+          <span class="ph-note">assets/photos/region-hk.jpg</span>
+          <div class="ph-fallback"><svg viewBox="0 0 400 250" preserveAspectRatio="none" aria-hidden="true"><path d="M0 170 L90 100 L170 165 L250 95 L330 160 L400 120 V250 H0 Z" fill="#0b3a26" opacity=".45"/></svg></div>
+        </figure>
+        <div class="body">
+          <span class="tag">香港項目</span>
+          <h3>香港</h3>
+          <p>在基層社區設立地區服務中心，支援逾千個基層家庭，讓資源緊絀的孩子同樣有學習與成長的空間。</p>
+          <ul>
+            <li>小學生課後學習輔導</li>
+            <li>音樂及多元興趣班</li>
+            <li>特殊學習需要家庭支援</li>
+          </ul>
+        </div>
       </article>
-      <article class="card region reveal">
-        <span class="tag">海外項目</span>
-        <h3>尼泊爾 · 緬甸 · 泰國</h3>
-        <p>與當地夥伴合作，為婦女及兒童提供教育與照顧服務，包括加德滿都的日間託兒中心 CWARDS。</p>
-        <ul>
-          <li>日間託兒及婦女賦能</li>
-          <li>校舍重建與物資支援</li>
-          <li>助學團及義工服務</li>
-        </ul>
+      <article class="card card-photo region reveal">
+        <figure class="ph ph-16x10">
+          <img src="assets/photos/region-overseas.jpg" alt="尼泊爾加德滿都 CWARDS 日間託兒中心的兒童" loading="lazy" decoding="async" onerror="this.closest('.ph').classList.add('empty')">
+          <span class="ph-note">assets/photos/region-overseas.jpg</span>
+          <div class="ph-fallback"><svg viewBox="0 0 400 250" preserveAspectRatio="none" aria-hidden="true"><path d="M0 170 L90 100 L170 165 L250 95 L330 160 L400 120 V250 H0 Z" fill="#0b3a26" opacity=".45"/></svg></div>
+        </figure>
+        <div class="body">
+          <span class="tag">海外項目</span>
+          <h3>尼泊爾 · 緬甸 · 泰國</h3>
+          <p>與當地夥伴合作，為婦女及兒童提供教育與照顧服務，包括加德滿都的日間託兒中心 CWARDS。</p>
+          <ul>
+            <li>日間託兒及婦女賦能</li>
+            <li>校舍重建與物資支援</li>
+            <li>助學團及義工服務</li>
+          </ul>
+        </div>
       </article>
     </div>
   </div>
@@ -490,6 +565,58 @@ footer{border-top:1px solid var(--line);padding:3rem 0 2rem;font-size:.9rem}
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="kicker">影像記錄</p>
+      <h2>三十多年來，鏡頭下的苗圃</h2>
+      <p>由山區的落成禮到香港的課後輔導室，每一張相片背後都是一個真實的孩子。</p>
+    </div>
+    <div class="gallery">
+      <figure class="ph ph-1x1 reveal">
+        <img src="assets/photos/gallery-01.jpg" alt="苗圃希望小學落成禮上的學生" loading="lazy" decoding="async" onerror="this.closest('.ph').classList.add('empty')">
+        <span class="ph-note">gallery-01.jpg</span>
+        <div class="ph-fallback"></div>
+        <figcaption>山區校舍落成禮</figcaption>
+      </figure>
+      <figure class="ph ph-1x1 reveal">
+        <img src="assets/photos/gallery-02.jpg" alt="山區學生在新建的課室上課" loading="lazy" decoding="async" onerror="this.closest('.ph').classList.add('empty')">
+        <span class="ph-note">gallery-02.jpg</span>
+        <div class="ph-fallback"></div>
+        <figcaption>新課室裡的一堂課</figcaption>
+      </figure>
+      <figure class="ph ph-1x1 reveal">
+        <img src="assets/photos/gallery-03.jpg" alt="行路上廣州參加者於途中步行" loading="lazy" decoding="async" onerror="this.closest('.ph').classList.add('empty')">
+        <span class="ph-note">gallery-03.jpg</span>
+        <div class="ph-fallback"></div>
+        <figcaption>行路上廣州</figcaption>
+      </figure>
+      <figure class="ph ph-1x1 reveal">
+        <img src="assets/photos/gallery-04.jpg" alt="義工到訪山區家庭進行實地考察" loading="lazy" decoding="async" onerror="this.closest('.ph').classList.add('empty')">
+        <span class="ph-note">gallery-04.jpg</span>
+        <div class="ph-fallback"></div>
+        <figcaption>義工實地考察</figcaption>
+      </figure>
+      <figure class="ph ph-1x1 reveal">
+        <img src="assets/photos/gallery-05.jpg" alt="香港課後輔導班的小學生" loading="lazy" decoding="async" onerror="this.closest('.ph').classList.add('empty')">
+        <span class="ph-note">gallery-05.jpg</span>
+        <div class="ph-fallback"></div>
+        <figcaption>香港課後輔導</figcaption>
+      </figure>
+      <figure class="ph ph-1x1 reveal">
+        <img src="assets/photos/gallery-06.jpg" alt="尼泊爾託兒中心的兒童活動" loading="lazy" decoding="async" onerror="this.closest('.ph').classList.add('empty')">
+        <span class="ph-note">gallery-06.jpg</span>
+        <div class="ph-fallback"></div>
+        <figcaption>尼泊爾託兒中心</figcaption>
+      </figure>
+    </div>
+    <p class="note" style="text-align:center;font-size:.78rem;color:var(--ink-2);opacity:.8;margin-top:1.5rem">
+      相片版權屬苗圃行動所有。使用前請確認已取得機構授權。
+    </p>
   </div>
 </section>
 
