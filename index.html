@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>苗圃行動 Sowers Action ｜ 讓每個孩子都有讀書的機會</title>
+<meta name="description" content="苗圃行動於1992年在香港註冊成立，是非宗教、非政治、非牟利、以義工為主導的慈善團體。透過建校、學生資助、師資培訓、特殊教育及兒童之家，為內地、香港及海外的弱勢兒童提供教育援助。">
+<style>
+:root{
+  --leaf:#1f7a4d;
+  --leaf-deep:#125537;
+  --leaf-soft:#e6f2ea;
+  --sun:#e8a33d;
+  --earth:#8a6a45;
+  --ink:#16241d;
+  --ink-2:#41564b;
+  --bg:#fbfaf6;
+  --surface:#ffffff;
+  --line:#e2e6e0;
+  --shadow:0 1px 2px rgba(20,40,30,.05),0 12px 32px -12px rgba(20,40,30,.18);
+  --radius:16px;
+  --max:1140px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --leaf:#5ec48c;--leaf-deep:#a6e2bf;--leaf-soft:#16281f;
+    --sun:#f0b45f;--earth:#c2a077;
+    --ink:#e9f1ec;--ink-2:#a8bcb0;
+    --bg:#0d1512;--surface:#141d19;--line:#22302a;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 14px 34px -14px rgba(0,0,0,.7);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Sans TC","PingFang HK","Hiragino Sans CNS","Microsoft JhengHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:17px;line-height:1.75;letter-spacing:.01em;overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{width:min(100% - 2.5rem,var(--max));margin-inline:auto}
+section{padding:clamp(3.5rem,8vw,6.5rem) 0}
+h1,h2,h3{line-height:1.25;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:800}
+h3{font-size:1.12rem;font-weight:700}
+p{margin:0}
+
+/* ---------- header ---------- */
+header{
+  position:sticky;top:0;z-index:50;
+  background:color-mix(in srgb,var(--bg) 86%,transparent);
+  backdrop-filter:saturate(160%) blur(12px);
+  border-bottom:1px solid transparent;transition:border-color .3s;
+}
+header.stuck{border-bottom-color:var(--line)}
+.nav{display:flex;align-items:center;gap:1.25rem;padding:.7rem 0}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;font-weight:800;margin-right:auto}
+.mark{width:38px;height:38px;flex:none}
+.brand small{display:block;font-size:.62rem;font-weight:600;letter-spacing:.16em;color:var(--ink-2);text-transform:uppercase}
+.brand b{font-size:1.06rem;letter-spacing:.02em}
+.links{display:flex;gap:.25rem}
+.links a{
+  text-decoration:none;font-size:.92rem;font-weight:600;color:var(--ink-2);
+  padding:.45rem .7rem;border-radius:9px;transition:.2s;
+}
+.links a:hover{color:var(--leaf);background:var(--leaf-soft)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.45rem;
+  padding:.72rem 1.35rem;border-radius:999px;font-weight:700;font-size:.95rem;
+  text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:.2s;white-space:nowrap;
+}
+.btn-primary{background:var(--leaf);color:#fff;box-shadow:0 8px 20px -10px var(--leaf)}
+@media (prefers-color-scheme:dark){.btn-primary{color:#06120c}}
+.btn-primary:hover{background:var(--leaf-deep);transform:translateY(-1px)}
+@media (prefers-color-scheme:dark){.btn-primary:hover{background:var(--leaf-deep)}}
+.btn-ghost{border-color:var(--line);color:var(--ink);background:var(--surface)}
+.btn-ghost:hover{border-color:var(--leaf);color:var(--leaf)}
+.btn-sm{padding:.5rem 1.05rem;font-size:.88rem}
+.burger{display:none;background:none;border:1px solid var(--line);border-radius:10px;padding:.45rem .55rem;color:var(--ink)}
+@media (max-width:900px){
+  .links{
+    position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;
+    background:var(--surface);border-bottom:1px solid var(--line);padding:.5rem 1.25rem 1rem;
+    display:none;box-shadow:var(--shadow);
+  }
+  .links.open{display:flex}
+  .links a{padding:.7rem .25rem;font-size:1rem;border-radius:0;border-bottom:1px solid var(--line)}
+  .burger{display:block}
+  .nav .btn-sm{display:none}
+}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:clamp(3rem,7vw,5.5rem) 0 clamp(3rem,6vw,5rem);overflow:hidden}
+.hero::before{
+  content:"";position:absolute;inset:-30% -20% auto -20%;height:120%;z-index:-1;
+  background:
+    radial-gradient(50% 55% at 78% 22%,color-mix(in srgb,var(--sun) 22%,transparent),transparent 70%),
+    radial-gradient(60% 60% at 12% 8%,color-mix(in srgb,var(--leaf) 22%,transparent),transparent 68%);
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,5vw,4rem);align-items:center}
+@media (max-width:880px){.hero-grid{grid-template-columns:1fr}}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;font-size:.78rem;font-weight:700;letter-spacing:.14em;
+  color:var(--leaf);background:var(--leaf-soft);padding:.4rem .85rem;border-radius:999px;margin-bottom:1.4rem;
+}
+.hero h1{font-size:clamp(2.15rem,6.2vw,3.85rem);font-weight:800;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--leaf);position:relative;white-space:nowrap}
+.hero h1 em::after{
+  content:"";position:absolute;left:0;right:0;bottom:.06em;height:.3em;z-index:-1;
+  background:color-mix(in srgb,var(--sun) 42%,transparent);border-radius:3px;
+}
+.lede{margin-top:1.35rem;font-size:clamp(1rem,2.2vw,1.13rem);color:var(--ink-2);max-width:35ch}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
+.motto{
+  margin-top:2.4rem;padding-top:1.4rem;border-top:1px solid var(--line);
+  display:flex;flex-wrap:wrap;gap:.5rem 1.6rem;font-size:.9rem;font-weight:600;color:var(--ink-2);
+}
+.motto span{display:flex;align-items:center;gap:.45rem}
+.motto span::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--leaf)}
+
+/* hero art */
+.art{
+  position:relative;aspect-ratio:4/3.4;border-radius:26px;overflow:hidden;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--leaf) 88%,#000) 0%,var(--leaf) 45%,color-mix(in srgb,var(--sun) 70%,var(--leaf)) 100%);
+  box-shadow:var(--shadow);
+}
+.art svg{position:absolute;inset:0;width:100%;height:100%}
+.art-badge{
+  position:absolute;left:5%;bottom:5%;right:5%;
+  background:color-mix(in srgb,var(--surface) 93%,transparent);backdrop-filter:blur(8px);
+  border-radius:14px;padding:.9rem 1.1rem;display:flex;align-items:center;gap:.9rem;box-shadow:var(--shadow);
+}
+.art-badge b{font-size:1.5rem;color:var(--leaf);line-height:1.1}
+.art-badge p{font-size:.82rem;color:var(--ink-2);line-height:1.4}
+
+/* ---------- stats ---------- */
+.stats{background:var(--surface);border-block:1px solid var(--line);padding:clamp(2.5rem,5vw,3.5rem) 0}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+@media (max-width:820px){.stat-grid{grid-template-columns:repeat(2,1fr);gap:1.75rem 1rem}}
+.stat{text-align:center}
+.stat b{display:block;font-size:clamp(1.75rem,4.6vw,2.65rem);font-weight:800;color:var(--leaf);letter-spacing:-.02em;line-height:1.1}
+.stat b i{font-style:normal;font-size:.55em;margin-left:.1em}
+.stat p{font-size:.86rem;color:var(--ink-2);margin-top:.35rem}
+.stats .note{text-align:center;font-size:.76rem;color:var(--ink-2);opacity:.8;margin-top:1.75rem}
+
+/* ---------- generic ---------- */
+.head{max-width:60ch;margin-bottom:clamp(2rem,4vw,3rem)}
+.head .kicker{font-size:.78rem;font-weight:700;letter-spacing:.16em;color:var(--leaf);margin-bottom:.7rem}
+.head p{margin-top:.9rem;color:var(--ink-2)}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.6rem;transition:.25s;
+}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--leaf) 45%,var(--line))}
+.card p{color:var(--ink-2);font-size:.93rem;margin-top:.55rem}
+.icon{
+  width:44px;height:44px;border-radius:12px;background:var(--leaf-soft);color:var(--leaf);
+  display:grid;place-items:center;margin-bottom:1rem;
+}
+.icon svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem}
+@media (max-width:900px){.grid-3{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.grid-3,.grid-2{grid-template-columns:1fr}}
+
+/* ---------- about ---------- */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4rem);align-items:start}
+@media (max-width:880px){.about{grid-template-columns:1fr}}
+.about p+p{margin-top:1rem}
+.principles{display:grid;gap:.85rem;margin-top:.5rem}
+.principle{display:flex;gap:1rem;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.1rem 1.25rem}
+.principle .n{
+  flex:none;width:34px;height:34px;border-radius:10px;background:var(--leaf);color:#fff;
+  display:grid;place-items:center;font-weight:800;font-size:.9rem;
+}
+@media (prefers-color-scheme:dark){.principle .n{color:#06120c}}
+.principle h3{font-size:1rem}
+.principle p{font-size:.88rem;color:var(--ink-2);margin-top:.2rem}
+
+/* ---------- regions ---------- */
+.region{position:relative;overflow:hidden}
+.region .tag{
+  position:absolute;top:1.1rem;right:1.1rem;font-size:.72rem;font-weight:700;
+  padding:.25rem .6rem;border-radius:999px;background:var(--leaf-soft);color:var(--leaf);
+}
+.region ul{margin:.9rem 0 0;padding-left:1.1rem;color:var(--ink-2);font-size:.9rem}
+.region li{margin-top:.3rem}
+
+/* ---------- timeline ---------- */
+.timeline{position:relative;margin-top:1rem;padding-left:1.9rem}
+.timeline::before{content:"";position:absolute;left:6px;top:.6rem;bottom:.6rem;width:2px;background:linear-gradient(var(--leaf),color-mix(in srgb,var(--sun) 60%,var(--leaf)))}
+.tl{position:relative;padding-bottom:1.6rem}
+.tl:last-child{padding-bottom:0}
+.tl::before{content:"";position:absolute;left:-1.9rem;top:.55rem;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--leaf)}
+.tl b{color:var(--leaf);font-size:.92rem;letter-spacing:.02em}
+.tl p{color:var(--ink-2);font-size:.93rem;margin-top:.15rem}
+
+/* ---------- events ---------- */
+.events{background:var(--surface);border-block:1px solid var(--line)}
+.event{display:flex;flex-direction:column;height:100%}
+.event .yr{font-size:.75rem;font-weight:700;letter-spacing:.12em;color:var(--sun)}
+.event h3{margin-top:.4rem}
+
+/* ---------- join ---------- */
+.join-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+@media (max-width:820px){.join-grid{grid-template-columns:1fr}}
+.join-card{display:flex;flex-direction:column;gap:.6rem}
+.join-card .btn{margin-top:auto;align-self:flex-start}
+.amounts{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.35rem}
+.amount{
+  border:1px solid var(--line);border-radius:10px;padding:.55rem .8rem;font-size:.85rem;font-weight:600;
+  background:var(--bg);cursor:pointer;transition:.18s;color:var(--ink);
+}
+.amount:hover,.amount[aria-pressed="true"]{border-color:var(--leaf);color:var(--leaf);background:var(--leaf-soft)}
+
+/* ---------- cta band ---------- */
+.band{
+  background:linear-gradient(135deg,var(--leaf-deep),var(--leaf));
+  color:#fff;border-radius:24px;padding:clamp(2rem,5vw,3.25rem);text-align:center;
+}
+@media (prefers-color-scheme:dark){.band{color:#06120c}}
+.band h2{font-size:clamp(1.45rem,3.6vw,2.1rem)}
+.band p{margin:.9rem auto 1.8rem;max-width:48ch;opacity:.92}
+.band .btn-primary{background:#fff;color:var(--leaf-deep)}
+.band .btn-primary:hover{background:#f2f7f4;color:var(--leaf-deep)}
+.band .btn-ghost{background:transparent;border-color:currentColor;color:inherit}
+.band .btn-ghost:hover{background:rgba(255,255,255,.14);color:inherit;border-color:currentColor}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);padding:3rem 0 2rem;font-size:.9rem}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem}
+@media (max-width:760px){.foot{grid-template-columns:1fr;gap:1.75rem}}
+.foot h4{margin:0 0 .7rem;font-size:.8rem;letter-spacing:.14em;color:var(--ink-2);text-transform:uppercase}
+.foot ul{list-style:none;margin:0;padding:0}
+.foot li{margin-bottom:.4rem;color:var(--ink-2)}
+.foot a{text-decoration:none;color:var(--ink-2);transition:.2s}
+.foot a:hover{color:var(--leaf)}
+.social{display:flex;gap:.6rem;margin-top:.9rem}
+.social a{width:36px;height:36px;border:1px solid var(--line);border-radius:10px;display:grid;place-items:center}
+.social svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.legal{margin-top:2.25rem;padding-top:1.5rem;border-top:1px solid var(--line);color:var(--ink-2);font-size:.8rem;display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;justify-content:space-between}
+.disclaimer{background:var(--leaf-soft);border-radius:12px;padding:.9rem 1.1rem;font-size:.8rem;color:var(--ink-2);margin-top:1.5rem}
+
+/* ---------- motion ---------- */
+.reveal{opacity:0;transform:translateY(18px)}
+.reveal.in{opacity:1;transform:none;transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.3,1)}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none;transition:none}
+  .card:hover{transform:none}
+}
+:focus-visible{outline:2.5px solid var(--leaf);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:1rem;top:.6rem;z-index:99;background:var(--surface);padding:.6rem 1rem;border-radius:8px;box-shadow:var(--shadow)}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">跳至主要內容</a>
+
+<header id="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="23" fill="var(--leaf-soft)"/>
+        <path d="M24 39V21" stroke="var(--leaf)" stroke-width="3" stroke-linecap="round"/>
+        <path d="M24 24c-7 0-11-4-11-11 7 0 11 4 11 11z" fill="var(--leaf)"/>
+        <path d="M24 29c6 0 10-3.6 10-10-6 0-10 3.6-10 10z" fill="var(--sun)"/>
+      </svg>
+      <span><b>苗圃行動</b><small>Sowers Action</small></span>
+    </a>
+    <nav class="links" id="menu">
+      <a href="#about">關於我們</a>
+      <a href="#work">助學工程</a>
+      <a href="#impact">服務成績</a>
+      <a href="#history">發展歷程</a>
+      <a href="#events">籌款活動</a>
+      <a href="#join">參與我們</a>
+      <a href="#contact">聯絡</a>
+    </nav>
+    <a class="btn btn-primary btn-sm" href="#join">立即捐款</a>
+    <button class="burger" id="burger" aria-label="開啟選單" aria-expanded="false" aria-controls="menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<a id="top"></a>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="reveal">
+      <span class="eyebrow">自 1992 年 · 香港註冊慈善團體</span>
+      <h1>讓每一個孩子<br>都有<em>讀書的機會</em></h1>
+      <p class="lede">苗圃行動是一個非宗教、非政治、非牟利，並以義工為主導的慈善團體。我們以建校、學生資助、師資培訓、特殊教育及兒童之家，改變弱勢兒童的一生。</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#join">支持助學工程
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#work">了解我們的工作</a>
+      </div>
+      <div class="motto">
+        <span>實地考察</span><span>直接資助</span><span>長期跟進</span>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="art" role="img" aria-label="山區校園插畫：山巒、校舍與成長中的樹苗">
+        <svg viewBox="0 0 400 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <circle cx="318" cy="66" r="30" fill="#fff" opacity=".35"/>
+          <path d="M0 214 L78 138 L142 196 L206 128 L272 190 L338 142 L400 196 V340 H0 Z" fill="#0b3a26" opacity=".38"/>
+          <path d="M0 250 L66 196 L132 244 L198 190 L268 246 L334 206 L400 250 V340 H0 Z" fill="#0b3a26" opacity=".52"/>
+          <rect x="132" y="236" width="136" height="66" rx="5" fill="#fff" opacity=".93"/>
+          <path d="M124 238 L200 200 L276 238 Z" fill="#fff" opacity=".72"/>
+          <rect x="150" y="256" width="22" height="22" rx="3" fill="#1f7a4d" opacity=".7"/>
+          <rect x="189" y="256" width="22" height="22" rx="3" fill="#1f7a4d" opacity=".7"/>
+          <rect x="228" y="256" width="22" height="22" rx="3" fill="#1f7a4d" opacity=".7"/>
+          <rect x="190" y="284" width="20" height="18" rx="2" fill="#8a6a45" opacity=".8"/>
+          <g stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9">
+            <path d="M60 302v-30M340 302v-24"/>
+          </g>
+          <path d="M60 276c-13 0-20-7-20-20 13 0 20 7 20 20z" fill="#fff" opacity=".8"/>
+          <path d="M60 284c11 0 18-6 18-18-11 0-18 6-18 18z" fill="#e8a33d" opacity=".9"/>
+          <path d="M340 282c-11 0-17-6-17-17 11 0 17 6 17 17z" fill="#fff" opacity=".8"/>
+        </svg>
+        <div class="art-badge">
+          <b>30<span style="font-size:.6em">+</span></b>
+          <p>年來走遍內地山區、香港社區<br>及尼泊爾、緬甸、泰國</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats" id="impact">
+  <div class="wrap">
+    <div class="stat-grid">
+      <div class="stat reveal"><b data-count="7.8" data-dec="1">0</b><p>累計資助總額（億港元）</p></div>
+      <div class="stat reveal"><b data-count="1250" data-suffix="+">0</b><p>重建學校及師生宿舍（所）</p></div>
+      <div class="stat reveal"><b data-count="28.9" data-dec="1">0</b><p>資助中小學生（萬人次）</p></div>
+      <div class="stat reveal"><b data-count="24000" data-suffix="+">0</b><p>資助教師培訓（人次）</p></div>
+    </div>
+    <p class="note">資助總額數字截至 2024 年 12 月 31 日，涵蓋內地、香港、緬甸、泰國及尼泊爾的項目；其餘為歷年累計數字。</p>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap about">
+    <div class="reveal">
+      <div class="head" style="margin-bottom:1.25rem">
+        <p class="kicker">關於苗圃行動</p>
+        <h2>把人口負擔<br>轉化為智力資源</h2>
+      </div>
+      <p>苗圃行動於 1992 年 9 月在香港註冊成立，取「培苗育圃」之意，是一個非宗教、非政治、非牟利，並以義工為主導的慈善團體。</p>
+      <p>成立之初，我們專注於內地貧困山區的助學工作——重建被荒廢的校舍、資助失學的孩子重返課室、為鄉村老師提供培訓。三十多年來，服務範圍已由內地延伸至香港基層社區，以及尼泊爾、緬甸和泰國。</p>
+      <p>我們相信教育是脫貧最可靠的路徑。一所學校、一個學位、一位受過訓練的老師，改變的往往不只是一個孩子，而是一整個家庭與村落的未來。</p>
+    </div>
+    <div class="reveal">
+      <div class="principles">
+        <div class="principle">
+          <span class="n">1</span>
+          <div><h3>實地考察</h3><p>每個受助項目均由義工親身走訪山區學校與家庭，核實需要，不假手於人。</p></div>
+        </div>
+        <div class="principle">
+          <span class="n">2</span>
+          <div><h3>直接資助</h3><p>善款直接用於指定項目，減省中間環節，讓捐款人清楚知道款項的去向。</p></div>
+        </div>
+        <div class="principle">
+          <span class="n">3</span>
+          <div><h3>長期跟進</h3><p>學校落成不是終點。我們持續回訪，跟進校舍運作、學生升學與教學質素。</p></div>
+        </div>
+        <div class="principle">
+          <span class="n">4</span>
+          <div><h3>義工主導</h3><p>由考察、籌款到項目跟進，均以義工為骨幹，讓行政成本維持在低水平。</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work" style="background:var(--surface);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="kicker">助學工程</p>
+      <h2>五大範疇，由校舍到人</h2>
+      <p>單靠一幢校舍不足以留住孩子。我們同時處理硬件、學費、師資與照顧，讓孩子能真正持續地上學。</p>
+    </div>
+    <div class="grid-3">
+      <article class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-5h6v5"/></svg></div>
+        <h3>建校及配套</h3>
+        <p>重建危房校舍、興建師生宿舍與飯堂，並資助圖書室、課桌椅、電腦及食水設施等學校配套。</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3 2 8l10 5 10-5-10-5z"/><path d="M6 10.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.5"/></svg></div>
+        <h3>學生資助</h3>
+        <p>資助家庭困難的中小學及大學生，承擔學費、書簿及住宿開支，讓他們不因貧窮而中途輟學。</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 19V6a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M9 8h6M9 12h4"/></svg></div>
+        <h3>師資培訓</h3>
+        <p>為鄉村教師提供進修與交流機會，提升教學質素——好的老師比新校舍留得更久。</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.4-7 10-7 10z"/></svg></div>
+        <h3>特殊教育</h3>
+        <p>支援有特殊學習需要的兒童及其家庭，提供評估、訓練、家長支援小組及社區共融活動。</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 4l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21v-6h6v6"/></svg></div>
+        <h3>兒童之家</h3>
+        <p>為缺乏照顧的孩子提供住宿、膳食、醫療與成長輔導，讓他們在安穩的環境中長大。</p>
+      </article>
+      <article class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-8-8"/><path d="M12 8v4l3 2"/><path d="M17 4l3 3-3 3"/></svg></div>
+        <h3>冬衣及緊急支援</h3>
+        <p>為高寒山區學生預備禦寒衣物與物資，並在天災、疫情等緊急情況下提供即時援助。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- REGIONS -->
+<section id="regions">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="kicker">服務地區</p>
+      <h2>由內地山區走到香港與海外</h2>
+    </div>
+    <div class="grid-3">
+      <article class="card region reveal">
+        <span class="tag">內地項目</span>
+        <h3>中國內地</h3>
+        <p>受援學校遍及廣東、湖南、湖北、河南、河北、四川、雲南、貴州、甘肅、廣西、寧夏、江西、陝西、西藏、青海及北京等省市自治區。</p>
+        <ul>
+          <li>建校及學校配套設施</li>
+          <li>中小學及大學生助學金</li>
+          <li>鄉村師資培訓</li>
+        </ul>
+      </article>
+      <article class="card region reveal">
+        <span class="tag">香港項目</span>
+        <h3>香港</h3>
+        <p>在基層社區設立地區服務中心，支援逾千個基層家庭，讓資源緊絀的孩子同樣有學習與成長的空間。</p>
+        <ul>
+          <li>小學生課後學習輔導</li>
+          <li>音樂及多元興趣班</li>
+          <li>特殊學習需要家庭支援</li>
+        </ul>
+      </article>
+      <article class="card region reveal">
+        <span class="tag">海外項目</span>
+        <h3>尼泊爾 · 緬甸 · 泰國</h3>
+        <p>與當地夥伴合作，為婦女及兒童提供教育與照顧服務，包括加德滿都的日間託兒中心 CWARDS。</p>
+        <ul>
+          <li>日間託兒及婦女賦能</li>
+          <li>校舍重建與物資支援</li>
+          <li>助學團及義工服務</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- HISTORY -->
+<section id="history" style="background:var(--surface);border-block:1px solid var(--line)">
+  <div class="wrap">
+    <div class="about">
+      <div class="reveal">
+        <div class="head">
+          <p class="kicker">發展歷程</p>
+          <h2>三十多年，一步一腳印</h2>
+          <p>由一群香港義工的一個念頭開始，走成了一條橫跨山區與國界的路。</p>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="timeline">
+          <div class="tl"><b>1992</b><p>苗圃行動在香港註冊成立，以助學為志，開展內地貧困山區的教育援助工作。</p></div>
+          <div class="tl"><b>1994</b><p>首所資助重建的學校——湖南省桑植縣涼水口鎮韓家坪村陳家界小學落成啟用。同年起接辦「行路上廣州」步行籌款。</p></div>
+          <div class="tl"><b>1995</b><p>資助桑植縣重建教師培訓學校，正式將師資培訓納入核心工作。</p></div>
+          <div class="tl"><b>2000s</b><p>服務範圍擴展至全國多個省份自治區，並開展大學生助學金、學校配套設施及兒童之家等項目。</p></div>
+          <div class="tl"><b>2010s</b><p>將工作延伸至香港基層社區與特殊教育支援，同時開展尼泊爾、緬甸及泰國的海外項目。</p></div>
+          <div class="tl"><b>今天</b><p>累計資助逾港幣 7.8 億元，重建超過 1,250 所學校及師生宿舍，助學工程仍在路上。</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section class="events" id="events" style="background:var(--bg);border:0">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="kicker">籌款活動</p>
+      <h2>用雙腳、用汗水，走出一所學校</h2>
+      <p>苗圃的籌款活動從來不只是籌錢，更是讓參加者親身走一段路，明白山區孩子上學的距離。</p>
+    </div>
+    <div class="grid-3">
+      <article class="card event reveal">
+        <span class="yr">自 1993 年</span>
+        <h3>行路上廣州 / 新春公益行</h3>
+        <p>苗圃的旗艦籌款活動。參加者於農曆新年期間由香港起步，經深圳、中山、江門、佛山步行至廣州，全程約一百公里。歷年為助學工程籌得款項逾九千萬港元。</p>
+      </article>
+      <article class="card event reveal">
+        <span class="yr">越野挑戰</span>
+        <h3>苗圃挑戰 12 小時慈善越野馬拉松</h3>
+        <p>以山徑越野形式進行的耐力挑戰，參加者在 12 小時內盡力完成圈數，為山區與本地教育項目籌款。</p>
+      </article>
+      <article class="card event reveal">
+        <span class="yr">戈壁 · 遠征</span>
+        <h3>公益戈壁 · 助學團</h3>
+        <p>走進戈壁與尼泊爾的體驗式籌款及探訪，讓支持者親身見證善款如何轉化為一間課室、一個學位。</p>
+      </article>
+      <article class="card event reveal">
+        <span class="yr">親子 · 校園</span>
+        <h3>慈善書展及故事創作比賽</h3>
+        <p>結合閱讀與寫作的親子活動，讓孩子在參與中認識山區同齡人的處境，學習分享。</p>
+      </article>
+      <article class="card event reveal">
+        <span class="yr">企業合作</span>
+        <h3>企業義工及配對捐款</h3>
+        <p>與企業夥伴合作推行員工義工日、實地考察團及配對捐款計劃，把善意帶進工作間。</p>
+      </article>
+      <article class="card event reveal">
+        <span class="yr">全年</span>
+        <h3>捐款箱及網上籌款</h3>
+        <p>於商戶擺放捐款箱、開放網上捐款平台，讓小額而持續的支持累積成實在的改變。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- JOIN -->
+<section id="join">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="kicker">參與我們</p>
+      <h2>你的一份，就是一個孩子的一年</h2>
+      <p>無論是每月定額捐款、一次性支持，還是投入時間做義工，都是助學工程不可或缺的一塊。</p>
+    </div>
+    <div class="join-grid">
+      <article class="card join-card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.4-7 10-7 10z"/></svg></div>
+        <h3>月捐越有 · 定期捐款</h3>
+        <p>每月定額支持，讓助學工程可以作長遠規劃。助養一名兒童之家的孩子，每月由港幣 250 元起。</p>
+        <div class="amounts" role="group" aria-label="選擇每月捐款金額">
+          <button class="amount" aria-pressed="false">HK$100</button>
+          <button class="amount" aria-pressed="true">HK$250</button>
+          <button class="amount" aria-pressed="false">HK$500</button>
+          <button class="amount" aria-pressed="false">自訂</button>
+        </div>
+        <a class="btn btn-primary" href="#contact">成為月捐者</a>
+      </article>
+      <article class="card join-card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M17 6.5a3 3 0 0 1 0 6M18.5 20a6.6 6.6 0 0 0-2-4.7"/></svg></div>
+        <h3>成為義工</h3>
+        <p>參與實地考察、活動支援、辦公室協助或課後輔導導師，把時間與專業投進最需要的地方。</p>
+        <a class="btn btn-ghost" href="#contact">了解義工崗位</a>
+      </article>
+      <article class="card join-card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 21h18M6 21V8h12v13"/><path d="M9 12h2M13 12h2M9 16h2M13 16h2"/></svg></div>
+        <h3>企業支持</h3>
+        <p>冠名建校、認捐學校設施、配對捐款、員工義工日及慈善活動贊助，與苗圃共同履行社會責任。</p>
+        <a class="btn btn-ghost" href="#contact">洽談合作</a>
+      </article>
+    </div>
+
+    <div class="reveal" style="margin-top:clamp(2.5rem,5vw,3.5rem)">
+      <div class="band">
+        <h2>今天的一筆捐款，是明天的一間課室</h2>
+        <p>苗圃行動以「實地考察、直接資助、長期跟進」為守則，每一筆善款都會走到它應該去的地方。</p>
+        <div style="display:flex;gap:.75rem;flex-wrap:wrap;justify-content:center">
+          <a class="btn btn-primary" href="#contact">立即捐款</a>
+          <a class="btn btn-ghost" href="#contact">索取年報</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="background:var(--surface);border-top:1px solid var(--line)">
+  <div class="wrap about">
+    <div class="reveal">
+      <div class="head">
+        <p class="kicker">聯絡我們</p>
+        <h2>歡迎隨時查詢</h2>
+        <p>如對助學項目、捐款安排、義工參與或活動合作有任何疑問，請與我們聯絡。</p>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="grid-2" style="gap:1rem">
+        <div class="card">
+          <h3>辦事處地址</h3>
+          <p>九龍荔枝角青山道 489–491 號<br>香港工業中心 C 座 12 樓 03 室</p>
+        </div>
+        <div class="card">
+          <h3>電話 · 電郵</h3>
+          <p>(852) 2597 4739<br><a href="mailto:enquiry@sowers.org.hk" style="color:var(--leaf);text-decoration:none">enquiry@sowers.org.hk</a></p>
+        </div>
+        <div class="card">
+          <h3>辦公時間</h3>
+          <p>星期一至五 上午 9:30 – 下午 6:00<br>星期六、日及公眾假期休息</p>
+        </div>
+        <div class="card">
+          <h3>網站</h3>
+          <p><a href="https://sowers.hk" style="color:var(--leaf);text-decoration:none">sowers.hk</a><br>Facebook · Instagram · YouTube：@sowers_action</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="#top" style="margin-bottom:.75rem">
+          <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
+            <circle cx="24" cy="24" r="23" fill="var(--leaf-soft)"/>
+            <path d="M24 39V21" stroke="var(--leaf)" stroke-width="3" stroke-linecap="round"/>
+            <path d="M24 24c-7 0-11-4-11-11 7 0 11 4 11 11z" fill="var(--leaf)"/>
+            <path d="M24 29c6 0 10-3.6 10-10-6 0-10 3.6-10 10z" fill="var(--sun)"/>
+          </svg>
+          <span><b>苗圃行動</b><small>Sowers Action</small></span>
+        </a>
+        <p style="color:var(--ink-2);max-width:34ch">非宗教 · 非政治 · 非牟利<br>以義工為主導的香港註冊慈善團體，1992 年成立。</p>
+        <div class="social">
+          <a href="https://www.facebook.com/Official.SowersAction/" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M14 9h3V6h-3a4 4 0 0 0-4 4v2H8v3h2v7h3v-7h2.5l.5-3H13v-2a1 1 0 0 1 1-1z"/></svg></a>
+          <a href="https://www.instagram.com/sowers_action/" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="3.8"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor"/></svg></a>
+          <a href="https://www.youtube.com/@Sowers_Action" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10.5 9.5v5l4.5-2.5z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>我們的工作</h4>
+        <ul>
+          <li><a href="#work">建校及配套</a></li>
+          <li><a href="#work">學生資助</a></li>
+          <li><a href="#work">師資培訓</a></li>
+          <li><a href="#work">特殊教育</a></li>
+          <li><a href="#work">兒童之家</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>參與支持</h4>
+        <ul>
+          <li><a href="#join">個人捐款</a></li>
+          <li><a href="#join">月捐計劃</a></li>
+          <li><a href="#join">企業支持</a></li>
+          <li><a href="#join">成為義工</a></li>
+          <li><a href="#events">籌款活動</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="disclaimer">
+      本頁為苗圃行動網站的重新設計示範稿，內容根據公開資料整理，並非機構官方發布。捐款、活動及數據詳情請以
+      <a href="https://sowers.hk" style="color:var(--leaf)">sowers.hk</a> 官方公布為準。
+    </div>
+
+    <div class="legal">
+      <span>© 1992–2026 苗圃行動 Sowers Action</span>
+      <span>香港稅務局認可的慈善機構</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // mobile menu
+  var burger=document.getElementById('burger'),menu=document.getElementById('menu');
+  burger.addEventListener('click',function(){
+    var open=menu.classList.toggle('open');
+    burger.setAttribute('aria-expanded',open);
+  });
+  menu.addEventListener('click',function(e){
+    if(e.target.tagName==='A')menu.classList.remove('open'),burger.setAttribute('aria-expanded','false');
+  });
+
+  // sticky border
+  var header=document.getElementById('site-header');
+  addEventListener('scroll',function(){header.classList.toggle('stuck',scrollY>10)},{passive:true});
+
+  // donation amount toggle
+  document.querySelectorAll('.amount').forEach(function(b){
+    b.addEventListener('click',function(){
+      b.parentNode.querySelectorAll('.amount').forEach(function(x){x.setAttribute('aria-pressed','false')});
+      b.setAttribute('aria-pressed','true');
+    });
+  });
+
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els=document.querySelectorAll('.reveal');
+  if(reduce||!('IntersectionObserver'in window)){
+    els.forEach(function(el){el.classList.add('in')});
+    document.querySelectorAll('[data-count]').forEach(paint);
+    return;
+  }
+
+  // reveal on scroll
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en,i){
+      if(!en.isIntersecting)return;
+      var el=en.target;
+      setTimeout(function(){el.classList.add('in')},(i%4)*90);
+      io.unobserve(el);
+      if(el.matches('[data-count]'))count(el);
+      el.querySelectorAll('[data-count]').forEach(count);
+    });
+  },{rootMargin:'0px 0px -12% 0px',threshold:.12});
+  els.forEach(function(el){io.observe(el)});
+
+  function fmt(v,dec){
+    return dec?v.toFixed(dec):Math.round(v).toLocaleString('en-US');
+  }
+  function paint(el){
+    var dec=+(el.dataset.dec||0);
+    el.textContent=fmt(+el.dataset.count,dec)+(el.dataset.suffix||'');
+  }
+  function count(el){
+    if(el.dataset.done)return;
+    el.dataset.done='1';
+    var target=+el.dataset.count,dec=+(el.dataset.dec||0),suffix=el.dataset.suffix||'';
+    var start=performance.now(),dur=1400;
+    (function tick(now){
+      var p=Math.min((now-start)/dur,1);
+      var e=1-Math.pow(1-p,3);
+      el.textContent=fmt(target*e,dec)+(p===1?suffix:'');
+      if(p<1)requestAnimationFrame(tick);
+    })(start);
+  }
+})();
+</script>
+</body>
+</html>
